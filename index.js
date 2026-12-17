@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -16,67 +15,62 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
+
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/index.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/company', async (req, res) => {
+  const symbol = req.query.symbol;
 
-  const { data, error } = await supabase.from('customer').select();
-
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to retrieve your data',
+  if (typeof symbol !== 'string' || !symbol.trim()) {
+    return res.status(400).json({
+      error: 'A company symbol is required.'
     });
-  } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
-});
-
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
-  console.log(`Request: ${JSON.stringify(req.body)}`);
-
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
   }
 
-  const { data, error } = await supabase
-    .from('customer')
-    .insert([
-      {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
-      },
-    ])
-    .select();
+  try {
+    const url = new URL(
+      'https://api.stockfit.io/v1/api/company/details'
+    );
 
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to save your data',
+    url.searchParams.set('symbol', symbol.trim().toUpperCase());
+
+    const stockfitResponse = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${process.env.STOCK_FIT_API_KEY}`
+      }
     });
-  } else {
-    console.log(`Saved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
-});
+
+    console.log(
+      'StockFit response:',
+      stockfitResponse.status,
+      stockfitResponse.headers.get('content-type')
+    );
+
+    const company = await stockfitResponse.json();
+
+    if (!stockfitResponse.ok) {
+      return res.status(stockfitResponse.status).json({
+        error: company.error || 'Company lookup failed.'
+      });
+    }
+
+    return res.json(company);
+    } catch (error) {
+      console.error(
+        'StockFit failure:',
+        error.name,
+        error.cause?.code || error.code || 'no error code'
+      );
+
+      return res.status(502).json({
+        error: 'Unable to retrieve company information from StockFit.'
+      });
+    }
+    });
 
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
+
 });
