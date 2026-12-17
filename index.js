@@ -172,6 +172,7 @@ app.get('/api/saved-companies', async (req, res) => {
   return res.json(data);
 });
 
+
 app.get('/api/filings', async (req, res) => {
   const symbol = req.query.symbol;
 
@@ -222,6 +223,45 @@ app.get('/api/filings', async (req, res) => {
 
     return res.status(502).json({
       error: 'Unable to retrieve filings from StockFit.'
+    });
+  }
+});
+
+app.get('/api/company-suggestions', async (req, res) => {
+  const query = req.query.q;
+
+  if (typeof query !== 'string' || !query.trim()) {
+    return res.json([]);
+  }
+
+  const url = new URL(
+    'https://api.stockfit.io/v1/api/lookup/search'
+  );
+
+  url.searchParams.set('searchString', query.trim());
+  url.searchParams.set('type', 'stock');
+  url.searchParams.set('limit', '5');
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${process.env.STOCK_FIT_API_KEY}`
+      }
+    });
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: 'Company suggestions are unavailable.'
+      });
+    }
+
+    const companies = await response.json();
+    return res.json(companies);
+  } catch (error) {
+    console.error('Company suggestions failed:', error.message);
+
+    return res.status(502).json({
+      error: 'Unable to retrieve company suggestions.'
     });
   }
 });

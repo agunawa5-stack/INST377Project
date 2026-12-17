@@ -281,3 +281,53 @@ footer {
     flex-direction: column;
   }
 }
+.company-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.company-search input {
+  width: 100%;
+}
+
+.company-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(24, 61, 49, 0.15);
+}
+
+.company-option {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: white;
+  color: var(--dark);
+  text-align: left;
+  border-radius: 0;
+}
+
+.company-option strong,
+.company-option span {
+  display: block;
+}
+
+.company-option span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: normal;
+}
+
+.company-option:hover,
+.company-option:focus-visible {
+  background: var(--mint);
+}
