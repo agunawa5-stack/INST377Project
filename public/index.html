@@ -2,6 +2,10 @@
   <head>
     <title>FinSight | Company Research</title>
     <link rel="stylesheet" href="style.css">
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
+      defer
+    ></script>
     <script src="search.js" defer></script>
   </head>
 
@@ -23,7 +27,7 @@
         <h1>Company research, made simple.</h1>
 
         <p>
-          Explore public company information, financial performance,
+          Explore public company information, Stock price history,
           and reported insider stock transactions.
         </p>
 
@@ -91,16 +95,16 @@
         </div>
 
         <section class="panel">
-          <h2>Financial performance</h2>
+          <h2>Stock price history</h2>
 
           <p class="muted">
-            Annual revenue and net income from SEC filing data.
+            Historical adjusted closing prices.
           </p>
 
           <div class="chart-container">
             <canvas
               id="financial-chart"
-              aria-label="Annual revenue and net income bar chart"
+              aria-label="Historical stock price line chart"
               role="img"
             ></canvas>
           </div>
