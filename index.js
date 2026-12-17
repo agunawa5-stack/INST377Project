@@ -120,6 +120,58 @@ app.get('/api/prices', async (req, res) => {
     }
     });
 
+
+app.post('/api/saved-companies', async (req, res) => {
+  const symbol = req.body?.symbol;
+
+    if (typeof symbol !== 'string' || !symbol.trim()) {
+    return res.status(400).json({
+      error: 'A company symbol is required.'
+    });
+  }
+
+  const normalizedSymbol = symbol.trim().toUpperCase();
+
+  const { data, error } = await supabase
+  .from('saved_companies')
+  .insert([{ symbol: normalizedSymbol }])
+  .select();
+
+  if (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({
+        error: `${normalizedSymbol} is already saved.`
+      });
+    }
+
+    console.error('Save company failed:', error.message);
+
+    return res.status(500).json({
+      error: 'Unable to save company.'
+    });
+  }
+
+  return res.status(201).json(data);
+
+});
+
+app.get('/api/saved-companies', async (req, res) => {
+  const { data, error } = await supabase
+    .from('saved_companies')
+    .select('symbol, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Load saved companies failed:', error.message);
+
+    return res.status(500).json({
+      error: 'Unable to load saved companies.'
+    });
+  }
+
+  return res.json(data);
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 
