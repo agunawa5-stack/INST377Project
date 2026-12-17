@@ -172,6 +172,61 @@ app.get('/api/saved-companies', async (req, res) => {
   return res.json(data);
 });
 
+
+app.get('/api/filings', async (req, res) => {
+  const symbol = req.query.symbol;
+
+  if (typeof symbol !== 'string' || !symbol.trim()) {
+    return res.status(400).json({
+      error: 'A company symbol is required.'
+    });
+  }
+
+  try {
+  const url = new URL(
+    'https://api.stockfit.io/v1/api/filings'
+  );
+
+  url.searchParams.set('symbol', symbol.trim().toUpperCase());
+  url.searchParams.set('page', '1');
+  url.searchParams.set('pageSize', '25');
+ 
+  const filingType = req.query.type ?? '10-K';
+  const allowedTypes = ['', '10-K', '10-Q', '8-K'];
+
+  if (!allowedTypes.includes(filingType)) {
+    return res.status(400).json({
+      error: 'Invalid filing type.'
+    });
+  }
+
+  if (filingType !== '') {
+    url.searchParams.set('type', filingType);
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${process.env.STOCK_FIT_API_KEY}`
+    }
+  });
+
+  if (!response.ok) {
+    return res.status(response.status).json({
+      error: 'Unable to load SEC filings.'
+    });
+  }
+
+  const filings = await response.json();
+  return res.json(filings);
+  } catch (error) {
+    console.error('Filings lookup failed:', error.message);
+
+    return res.status(502).json({
+      error: 'Unable to retrieve filings from StockFit.'
+    });
+  }
+});
+
 app.get('/api/company-suggestions', async (req, res) => {
   const query = req.query.q;
 

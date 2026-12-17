@@ -38,6 +38,7 @@ searchForm.addEventListener('submit', async (event) => {
         document.getElementById('results').classList.remove('hidden');
         statusMessage.textContent = `Showing results for ${symbol}.`;
         loadPriceChart(symbol);
+        loadFilings(symbol);
 
         } catch (error) {
             console.error('Search failed:', error.message);
