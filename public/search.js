@@ -37,6 +37,7 @@ searchForm.addEventListener('submit', async (event) => {
 
         document.getElementById('results').classList.remove('hidden');
         statusMessage.textContent = `Showing results for ${symbol}.`;
+        loadPriceChart(symbol);
 
         } catch (error) {
             console.error('Search failed:', error.message);
@@ -44,3 +45,67 @@ searchForm.addEventListener('submit', async (event) => {
             'Could not load company information. Check the ticker and try again.';
         }
 });
+
+async function loadPriceChart(symbol) {
+  const chartMessage = document.getElementById('financial-message');
+
+  chartMessage.textContent = 'Loading price history…';
+
+  try {
+    const response = await fetch(
+      `/api/prices?symbol=${encodeURIComponent(symbol)}`
+    );
+
+    if (!response.ok) {
+      throw new Error('Price lookup failed.');
+    }
+
+    const priceHistory = await response.json();
+
+    const canvas = document.getElementById('financial-chart');
+
+    // Remove the previous chart before reusing the canvas.
+    Chart.getChart(canvas)?.destroy();
+
+    if (!Array.isArray(priceHistory.data) || priceHistory.data.length === 0) {
+        chartMessage.textContent = 'No price history is available.';
+    return;
+    }
+
+    const dates = priceHistory.data.map(([timestamp, price]) => {
+        return new Date(timestamp).toISOString().slice(0, 10);
+    });
+
+    const prices = priceHistory.data.map(([timestamp, price]) => {
+    return price;
+    });
+
+    new Chart(canvas, {
+    type: 'line',
+
+    data: {
+        labels: dates,
+        datasets: [
+        {
+            label: `${symbol} adjusted closing price (USD)`,
+            data: prices,
+            borderColor: '#267a58',
+            pointRadius: 2
+        }
+        ]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+    });
+
+    chartMessage.textContent = priceHistory.delayNotice || '';
+  } catch (error) {
+    console.error('Price lookup failed:', error.message);
+
+    chartMessage.textContent =
+      'Price history is unavailable. Please try again later.';
+  }
+}

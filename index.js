@@ -48,14 +48,13 @@ app.get('/api/company', async (req, res) => {
       stockfitResponse.headers.get('content-type')
     );
 
-    const company = await stockfitResponse.json();
-
     if (!stockfitResponse.ok) {
       return res.status(stockfitResponse.status).json({
-        error: company.error || 'Company lookup failed.'
+        error: `StockFit returned HTTP ${stockfitResponse.status}.`
       });
     }
 
+    const company = await stockfitResponse.json();
     return res.json(company);
     } catch (error) {
       console.error(
@@ -66,6 +65,57 @@ app.get('/api/company', async (req, res) => {
 
       return res.status(502).json({
         error: 'Unable to retrieve company information from StockFit.'
+      });
+    }
+    });
+  
+app.get('/api/prices', async (req, res) => {
+  const symbol = req.query.symbol;
+
+  if (typeof symbol !== 'string' || !symbol.trim()) {
+    return res.status(400).json({
+      error: 'A company symbol is required.'
+    });
+  }
+
+  try {
+    const url = new URL(
+      'https://api.stockfit.io/v1/api/price/history'
+    );
+
+    url.searchParams.set('symbol', symbol.trim().toUpperCase());
+    url.searchParams.set('resolution', '1mo');
+    
+    const stockfitResponse = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${process.env.STOCK_FIT_API_KEY}`
+      }
+    });
+
+    console.log(
+      'StockFit response:',
+      stockfitResponse.status,
+      stockfitResponse.headers.get('content-type')
+    );
+
+    if (!stockfitResponse.ok) {
+    return res.status(stockfitResponse.status).json({
+      error: `StockFit returned HTTP ${stockfitResponse.status}.`
+    });
+    }
+
+    const prices = await stockfitResponse.json();
+    return res.json(prices);
+
+    } catch (error) {
+      console.error(
+        'StockFit failure:',
+        error.name,
+        error.cause?.code || error.code || 'no error code'
+      );
+
+      return res.status(502).json({
+        error: 'Unable to retrieve historical prices from StockFit.'
       });
     }
     });
