@@ -1,6 +1,15 @@
 <html>
   <head>
     <title>FinSight | Company Research</title>
+    <script
+      src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"
+      defer
+    ></script>
+    <script src="filings.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator.min.css"
+    >
     <link rel="stylesheet" href="style.css">
     <script
       src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
@@ -114,31 +123,24 @@
         </section>
 
         <section class="panel">
-          <h2>Insider transactions</h2>
+          <h2>Recent SEC filings</h2>
 
           <p class="muted">
-            Reported officer and director transactions.
-            A sale does not necessarily indicate wrongdoing.
+            Company reports and disclosures filed with the SEC.
           </p>
 
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Insider</th>
-                  <th>Action</th>
-                  <th>Shares</th>
-                  <th>Value</th>
-                  <th>SEC filing</th>
-                </tr>
-              </thead>
+          <label for="filing-type">Report type</label>
 
-              <tbody id="trades-body"></tbody>
-            </table>
-          </div>
+          <select id="filing-type">
+            <option value="10-K">Annual reports (10-K)</option>
+            <option value="10-Q">Quarterly reports (10-Q)</option>
+            <option value="8-K">Company events (8-K)</option>
+            <option value="">All filings</option>
+          </select>
 
-          <p id="trades-message" class="muted"></p>
+          <div id="filings-table"></div>
+          <p id="filings-message" class="muted"></p>
+
         </section>
       </section>
 
