@@ -8,6 +8,7 @@
     ></script>
     <script src="search.js" defer></script>
     <script src="saved-companies.js" defer></script>
+    <script src="company-suggestions.js" defer></script>
   </head>
 
   <body>
@@ -33,17 +34,24 @@
         </p>
 
         <form id="search-form" class="search-form">
-          <label for="ticker">Company stock symbol</label>
+          <label for="ticker">Company name or stock symbol</label>
 
           <div class="search-row">
-            <input
-              id="ticker"
-              name="ticker"
-              placeholder="Try AAPL, MSFT, or NVDA"
-              maxlength="12"
-              required
-              autocomplete="off"
-            >
+            <div class="company-search">
+              <input
+                id="ticker"
+                name="ticker"
+                placeholder="Search companies or enter a ticker"
+                required
+                autocomplete="off"
+              >
+
+              <div
+                id="company-suggestions"
+                class="company-suggestions hidden"
+                aria-label="Suggested companies"
+              ></div>
+            </div>
 
             <button type="submit">Search</button>
           </div>
