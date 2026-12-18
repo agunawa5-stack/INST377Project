@@ -1,36 +1,57 @@
-<html>
-    <head>
-        <title>Help | FinSight</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header class="topbar">
-            <a class="brand" href="index.html">🌿 FinSight</a>
-            <nav aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a class="active" href="help.html">Help</a>
-            </nav>
-        </header>
-        <main class="container">
-            <section class="hero">
-                <p class="eyebrow">Getting started</p>
-                <h1>How to use FinSight</h1>
-                <p>Follow these simple steps to explore financial information.</p>
-            </section>
-            <section class="panel">
-                <h2>1. Search for a company</h2>
-                <p>On the Home page, type a ticker symbol such as <strong>AAPL</strong>, <strong>MSFT</strong>, or <strong>NVDA</strong>. Click Search.</p>
-                <h2>2. Read the results</h2>
-                <p>View the company's basic details, annual revenue and net income chart, and available insider transaction records.</p>
-                <h2>3. Save companies</h2>
-                <p>Click “Save company” to bookmark a ticker. This class-project version uses a shared saved list, not personal accounts.</p>
-                <h2>4. If something does not load</h2>
-                <p>Check the ticker symbol. Some StockFit endpoints require a paid subscription. A missing API token or unavailable database may also cause an error.</p>
-                <h2>What is an insider transaction?</h2>
-                <p>It's a reported transaction involving shares by a company's insiders, such as officers and directors. It is not automatically suspicious or illegal.</p>
-            </section>
-        </main>
-        <footer>FinSight • INST377 project</footer>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Help | FinSight</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><img class="brand-logo" src="img/finsight-logo.svg" alt="" width="38" height="38"> <span>FinSight</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="about.html">About</a>
+        <a class="active" aria-current="page" href="help.html">Help</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Getting started</p>
+        <h1>How to use FinSight</h1>
+        <p>Start on the Research page to explore a company and its public filings.</p>
+      </section>
+
+      <section class="panel">
+        <h2>1. Find a company</h2>
+        <p>Open <a href="research.html">Research</a>. Click the search box to see suggested companies, or type a name or ticker to get matches. Select a suggestion to search, or enter a ticker such as <strong>AAPL</strong> or <strong>MSFT</strong> and press Search.</p>
+        <p>If you type a company name, choose its suggestion so the search uses the correct ticker.</p>
+      </section>
+
+      <section class="panel">
+        <h2>2. Explore the profile and chart</h2>
+        <p>The company cards show its name, symbol, sector, and industry. The line chart shows historical adjusted closing prices in USD. Hover over a point to see its value, and read any data-delay notice below the chart.</p>
+      </section>
+
+      <section class="panel">
+        <h2>3. Browse SEC filings</h2>
+        <p>Use Report type to choose annual reports (10-K), quarterly reports (10-Q), company events (8-K), or all filings. Click a column heading to sort, use the page buttons to browse the loaded results, and select View filing to open a document.</p>
+        <p>The table loads up to 25 filings at a time. All filings may include Form 4 ownership reports, which can appear as XML. This is a document format, not an application error.</p>
+      </section>
+
+      <section class="panel">
+        <h2>4. Save or remove a company</h2>
+        <p>After searching, click Save company. A yellow star and bold Saved company label indicate the ticker is saved. The list remains available after refreshing.</p>
+        <p>Use the × button beside a saved ticker to remove it. All visitors share this list, so additions and removals affect the same list.</p>
+      </section>
+
+      <section class="panel">
+        <h2>5. If information is unavailable</h2>
+        <p>Check the ticker and try another company. Some companies or report types may have no available data. If a request fails, try again later; a provider or database connection may be temporarily unavailable.</p>
+        <p>For an overview of the sources and limitations, see <a href="about.html">About FinSight</a>.</p>
+      </section>
+    </main>
+    <footer>FinSight · INST377 project · Data from StockFit and SEC filings</footer>
+  </body>
 </html>

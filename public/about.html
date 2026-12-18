@@ -1,32 +1,107 @@
-<html>
-    <head>
-        <title>About | FinSight</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <header class="topbar">
-            <a class="brand" href="index.html">🌿 FinSight</a>
-            <nav aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a class="active" href="about.html">About</a>
-                <a href="help.html">Help</a>
-            </nav>
-        </header>
-            <main class="container">
-                <section class="hero">
-                    <p class="eyebrow">Our mission</p>
-                    <h1>About FinSight</h1>
-                    <p>Public SEC filings contain valuable financial and insider transaction information, but they can be difficult to understand. FinSight makes selected company data easier to find and explore.</p>
-                </section>
-                <section class="panel">
-                    <h2>Who is it for?</h2>
-                    <p>Retail investors, students, journalists, and anyone curious about public companies.</p>
-                    <h2>Where does the data come from?</h2>
-                    <p>We use StockFit's API, which organizes information sourced from SEC filings. We display selected company details, annual financials, and reported insider transactions when those endpoints are available.</p>
-                    <h2>Important note</h2>
-                    <p>Reported insider transactions are not proof of illegal insider trading. FinSight is an educational research tool and does not provide investment advice.</p>
-                </section>
-            </main>
-        <footer>FinSight • INST377 project</footer>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | FinSight</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><img class="brand-logo" src="img/finsight-logo.svg" alt="" width="38" height="38"> <span>FinSight</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a class="active" aria-current="page" href="about.html">About</a>
+        <a href="help.html">Help</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Our purpose</p>
+        <h1>About FinSight</h1>
+        <p>FinSight brings company information, stock price history, and SEC filing links together to make public-company research easier to start.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Who is it for?</h2>
+        <p>FinSight is for students, people learning about financial markets, and anyone looking for a simple introduction to researching public companies.</p>
+      </section>
+
+      <section class="panel">
+        <h2>What does it do?</h2>
+        <p>On the <a href="research.html">Research page</a>, you can search company names or tickers, view company profiles and historical stock prices, filter SEC filings by report type, and save or remove companies from a shared list.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Where does the data come from?</h2>
+        <p><a href="https://api.stockfit.io/docs/">StockFit</a> supplies company profiles, search suggestions, price history, and filing information. Filing links open the original documents on the SEC website.</p>
+        <p>Supabase stores the shared ticker list. Chart.js displays the price chart, and Tabulator provides the sortable filings table and pagination.</p>
+      </section>
+
+      <section class="panel" id="project-team">
+        <h2>Project team</h2>
+        <p>FinSight is a group project for INST377, built to practice web development, working with APIs and databases, and collaborating through GitHub.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Data limitations</h2>
+        <p>The chart displays historical adjusted closing prices, not real-time quotes or revenue and net income. Data coverage and filing history depend on the provider and subscription plan.</p>
+        <p>The filings table currently loads up to 25 records for the selected company and report type. Its page controls browse those loaded records. Some original filings are XML documents rather than formatted web pages.</p>
+        <p>FinSight does not provide investment advice. The saved-company list is shared by all visitors and is not tied to personal accounts.</p>
+      </section>
+
+      <section class="panel" id="project-team">
+      <h2>Meet the team</h2>
+      <p>The team behind FinSight, our INST377 company research project.</p>
+
+      <div class="team-grid">
+        <article class="team-member">
+          <a
+            class="team-photo-link"
+            href="https://www.linkedin.com/in/emilio-sanchez-san-martin/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Emilio Sanchez San Martin on LinkedIn"
+          >
+            <img
+              src="img/emilio.png"
+              alt="Emilio Sanchez San Martin"
+              class="team-photo"
+              width="360"
+              height="360"
+            >
+          </a>
+
+          <h3>Emilio Sanchez San Martin</h3>
+          <p>Role: Frontend Developer</p>
+          <p>esanc101@terpmail.umd.edu</p>
+        </article>
+
+        <article class="team-member">
+          <a
+            class="team-photo-link"
+            href="https://www.linkedin.com/in/andydgunawan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Andy Dylan Gunawan on LinkedIn"
+          >
+            <img
+              src="img/andy.jpg"
+              alt="Andy Dylan Gunawan"
+              class="team-photo"
+              width="360"
+              height="360"
+            >
+          </a>
+
+          <h3>Andy Dylan Gunawan</h3>
+          <p>Role: Backend Developer</p>
+          <p>agunawa5@terpmail.umd.edu</p>
+        </article>
+      </div>
+      </section>
+    </main>
+    <footer>FinSight · INST377 project · Data from StockFit and SEC filings</footer>
+  </body>
 </html>

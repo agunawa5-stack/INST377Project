@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">FinSight eye logo</title>
+  <circle cx="400" cy="400" r="400" fill="#657451"/>
+  <path d="M 211 375 C 265 310 330 267 400 267 C 470 267 535 310 589 375 Q 611 400 589 425 C 535 490 470 533 400 533 C 330 533 265 490 211 425 Q 189 400 211 375 Z" fill="#eff2dc"/>
+  <circle cx="400" cy="400" r="50" fill="#657451"/>
+</svg>

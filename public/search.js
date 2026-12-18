@@ -29,6 +29,8 @@ searchForm.addEventListener('submit', async (event) => {
         document.getElementById('metric-symbol').textContent =
         symbol;
 
+        updateSaveButton();
+
         document.getElementById('metric-sector').textContent =
         company.sector || 'Not available';
 

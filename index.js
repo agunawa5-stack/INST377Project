@@ -266,6 +266,37 @@ app.get('/api/company-suggestions', async (req, res) => {
   }
 });
 
+app.delete('/api/saved-companies/:symbol', async (req, res) => {
+  const symbol = req.params.symbol.trim().toUpperCase();
+
+  if (!/^[A-Z0-9.-]{1,12}$/.test(symbol)) {
+    return res.status(400).json({ error: 'A valid company symbol is required.' });
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from('saved_companies')
+      .delete()
+      .eq('symbol', symbol)
+      .select('symbol');
+
+    if (error) {
+      console.error('Remove company failed:', error.message);
+      return res.status(500).json({ error: 'Unable to remove company.' });
+    }
+
+    if (data.length === 0) {
+      return res.status(404).json({ error: 'Company is not saved.' });
+    }
+
+    return res.json({ symbol: data[0].symbol });
+  } catch (error) {
+    console.error('Remove company failed:', error.message);
+    return res.status(500).json({ error: 'Unable to remove company.' });
+  }
+});
+
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 

@@ -7,3 +7,6 @@ create table if not exists public.saved_companies (
 );
 alter table public.saved_companies enable row level security;
 -- Do not create public access policies. The server uses its private service-role key.
+
+-- Backend permissions for reading, saving, and removing tickers.
+grant select, insert, delete on table public.saved_companies to service_role;
