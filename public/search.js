@@ -1,3 +1,4 @@
+// Gets company info from our backend and shows it on the Research page.
 const searchForm = document.getElementById('search-form');
 const statusMessage = document.getElementById('status');
 
@@ -10,6 +11,7 @@ searchForm.addEventListener('submit', async (event) => {
     .trim()
     .toUpperCase();
 
+  // Hides the old results while the new company is loading.
   statusMessage.textContent = 'Searching…';
   document.getElementById('results').classList.add('hidden');
     try {
@@ -39,6 +41,7 @@ searchForm.addEventListener('submit', async (event) => {
 
         document.getElementById('results').classList.remove('hidden');
         statusMessage.textContent = `Showing results for ${symbol}.`;
+        // Loads the chart and filings separately so each can show its own error if needed.
         loadPriceChart(symbol);
         loadFilings(symbol);
 
@@ -49,6 +52,7 @@ searchForm.addEventListener('submit', async (event) => {
         }
 });
 
+// Gets price history and turns the dates and prices into a Chart.js line chart.
 async function loadPriceChart(symbol) {
   const chartMessage = document.getElementById('financial-message');
 
@@ -67,7 +71,7 @@ async function loadPriceChart(symbol) {
 
     const canvas = document.getElementById('financial-chart');
 
-    // Remove the previous chart before reusing the canvas.
+    // Removes the old chart before drawing the next company.
     Chart.getChart(canvas)?.destroy();
 
     if (!Array.isArray(priceHistory.data) || priceHistory.data.length === 0) {

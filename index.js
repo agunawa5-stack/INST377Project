@@ -1,3 +1,4 @@
+// This is for the backend. The page calls these routes, and they talk to StockFit or Supabase.
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
@@ -5,24 +6,29 @@ const dotenv = require('dotenv');
 
 const app = express();
 const port = 3000;
+// Load the keys from .env file locally, but Vercel will provide them through environment settings.
 dotenv.config();
 
+// Read JSON sent by the Save button and serve the HTML, CSS, images, and browser scripts from public.
 app.use(bodyParser.json());
 app.use(express.static(__dirname + '/public'));
 
-// Initialize Supabase Client
+// Initialize Supabase, keys are in .env so frontend doesnt see the keys.
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 
+// Opens the site starts on Home.
 app.get('/', (req, res) => {
   res.sendFile('public/index.html', { root: __dirname });
 });
 
+// Gets the company profile for the ticker passed in the URL, like ?symbol=AAPL.
 app.get('/api/company', async (req, res) => {
   const symbol = req.query.symbol;
 
+// Stop if the ticker is missing or blank instead of sending a request to StockFit.
   if (typeof symbol !== 'string' || !symbol.trim()) {
     return res.status(400).json({
       error: 'A company symbol is required.'
@@ -36,6 +42,7 @@ app.get('/api/company', async (req, res) => {
 
     url.searchParams.set('symbol', symbol.trim().toUpperCase());
 
+    // The server adds the API token, so the frontend never has to send the key.
     const stockfitResponse = await fetch(url, {
       headers: {
         Authorization: `Bearer ${process.env.STOCK_FIT_API_KEY}`
@@ -69,6 +76,7 @@ app.get('/api/company', async (req, res) => {
     }
     });
   
+// Gets price history separately so the chart can load after the company profile.
 app.get('/api/prices', async (req, res) => {
   const symbol = req.query.symbol;
 
@@ -84,6 +92,7 @@ app.get('/api/prices', async (req, res) => {
     );
 
     url.searchParams.set('symbol', symbol.trim().toUpperCase());
+    // Asks StockFit for its monthly resolution and keep the returned timestamps for the chart.
     url.searchParams.set('resolution', '1mo');
     
     const stockfitResponse = await fetch(url, {
@@ -121,6 +130,7 @@ app.get('/api/prices', async (req, res) => {
     });
 
 
+// The Save button sends a ticker in the request body to add it to our shared database list.
 app.post('/api/saved-companies', async (req, res) => {
   const symbol = req.body?.symbol;
 
@@ -132,12 +142,14 @@ app.post('/api/saved-companies', async (req, res) => {
 
   const normalizedSymbol = symbol.trim().toUpperCase();
 
+  // Returns the inserted row  and lets the page know the save actually worked.
   const { data, error } = await supabase
   .from('saved_companies')
   .insert([{ symbol: normalizedSymbol }])
   .select();
 
   if (error) {
+    // The ticker is the primary key, so trying to save it again gives this duplicate error.
     if (error.code === '23505') {
       return res.status(409).json({
         error: `${normalizedSymbol} is already saved.`
@@ -155,6 +167,7 @@ app.post('/api/saved-companies', async (req, res) => {
 
 });
 
+// Reads the saved tickers from Supabase, newest first. 
 app.get('/api/saved-companies', async (req, res) => {
   const { data, error } = await supabase
     .from('saved_companies')
@@ -173,6 +186,7 @@ app.get('/api/saved-companies', async (req, res) => {
 });
 
 
+// Get filings for the company and report type selected on the Research page.
 app.get('/api/filings', async (req, res) => {
   const symbol = req.query.symbol;
 
@@ -189,11 +203,13 @@ app.get('/api/filings', async (req, res) => {
 
   url.searchParams.set('symbol', symbol.trim().toUpperCase());
   url.searchParams.set('page', '1');
+  // We fetch up to 25 filings, the table page buttons only look at these loaded records.
   url.searchParams.set('pageSize', '25');
  
   const filingType = req.query.type ?? '10-K';
   const allowedTypes = ['', '10-K', '10-Q', '8-K'];
 
+  // Only accept the report types our dropdown supports.
   if (!allowedTypes.includes(filingType)) {
     return res.status(400).json({
       error: 'Invalid filing type.'
@@ -227,9 +243,11 @@ app.get('/api/filings', async (req, res) => {
   }
 });
 
+// Searchs StockFit for five stocks that matches the user's input as they type a name or ticker.
 app.get('/api/company-suggestions', async (req, res) => {
   const query = req.query.q;
 
+  // The browser to have five default suggestions.
   if (typeof query !== 'string' || !query.trim()) {
     return res.json([]);
   }
@@ -266,14 +284,17 @@ app.get('/api/company-suggestions', async (req, res) => {
   }
 });
 
+// The remove button puts its ticker in the path, like /api/saved-companies/AAPL.
 app.delete('/api/saved-companies/:symbol', async (req, res) => {
   const symbol = req.params.symbol.trim().toUpperCase();
 
+  // Matches the ticker format before trying to remove anything.
   if (!/^[A-Z0-9.-]{1,12}$/.test(symbol)) {
     return res.status(400).json({ error: 'A valid company symbol is required.' });
   }
 
   try {
+    // Filter by this one symbol so removing a company doesn't delete the whole list.
     const { data, error } = await supabase
       .from('saved_companies')
       .delete()
@@ -285,6 +306,7 @@ app.delete('/api/saved-companies/:symbol', async (req, res) => {
       return res.status(500).json({ error: 'Unable to remove company.' });
     }
 
+    // No deleted row means this ticker was already absent from the shared list.
     if (data.length === 0) {
       return res.status(404).json({ error: 'Company is not saved.' });
     }
@@ -297,6 +319,7 @@ app.delete('/api/saved-companies/:symbol', async (req, res) => {
 });
 
 
+// Starts the local Node server so we can open the app on localhost:3000.
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 

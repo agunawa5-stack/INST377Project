@@ -1,4 +1,6 @@
+# Keeps real environment values out of GitHub but allows an example template.
 .env
 .env.*
 !.env.example
+# Dependencies are installed with npm instead of committed to the repo.
 node_modules/

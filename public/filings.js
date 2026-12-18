@@ -1,5 +1,6 @@
 let filingsTable;
 
+// Gets filings for the displayed company and the report type selected in the dropdown.
 async function loadFilings(symbol) {
   const message = document.getElementById('filings-message');
   message.textContent = 'Loading SEC filings…';
@@ -17,10 +18,12 @@ async function loadFilings(symbol) {
 
     const result = await response.json();
 
+    // Removes the old table before showing another set of filings.
     if (filingsTable) {
         filingsTable.destroy();
     }
 
+// Tabulator handles sorting and shows 10 rows per page from the filings we already loaded.
     filingsTable = new Tabulator('#filings-table', {
     data: result.data,
     layout: 'fitColumns',
@@ -64,6 +67,7 @@ async function loadFilings(symbol) {
   }
 }
 
+// Reloads the current company filings when the report type changes.
 document.getElementById('filing-type').addEventListener('change', () => {
   const symbol = document.getElementById('metric-symbol').textContent.trim();
 

@@ -1,9 +1,11 @@
+// Handles adding and removing companies from the shared saved list.
 const saveButton = document.getElementById('save-btn');
 const savedMessage = document.getElementById('saved-message');
 const savedList = document.getElementById('saved-list');
 let savedSymbols = new Set();
 let savingCompany = false;
 
+// Checks if the displayed company is saved and updates the star and button text.
 function updateSaveButton() {
   const symbol = document.getElementById('metric-symbol').textContent.trim();
   const saved = savedSymbols.has(symbol);
@@ -19,6 +21,7 @@ function updateSaveButton() {
   saveButton.disabled = savingCompany || saved || !symbol || symbol === '—';
 }
 
+// Sends the ticker to our save route, then reloads the saved list.
 saveButton.addEventListener('click', async () => {
   const symbol = document.getElementById('metric-symbol').textContent.trim();
   if (!symbol || symbol === '—' || savedSymbols.has(symbol) || savingCompany) return;
@@ -34,6 +37,7 @@ saveButton.addEventListener('click', async () => {
       body: JSON.stringify({ symbol })
     });
     const result = await response.json();
+    // A 409 means the company is already saved, so we can still refresh the list.
     if (!response.ok && response.status !== 409) {
       throw new Error(result.error || 'Unable to save company.');
     }
@@ -53,6 +57,7 @@ saveButton.addEventListener('click', async () => {
   }
 });
 
+// Sends a DELETE request for one ticker and removes it from the page after it succeeds.
 async function removeSavedCompany(symbol, button, item) {
   button.disabled = true;
   savedMessage.textContent = `Removing ${symbol}…`;
@@ -63,6 +68,7 @@ async function removeSavedCompany(symbol, button, item) {
       { method: 'DELETE' }
     );
     const result = await response.json();
+    // A 404 means it is already gone from the database, so remove it from this page too.
     if (!response.ok && response.status !== 404) {
       throw new Error(result.error || 'Unable to remove company.');
     }
@@ -79,6 +85,7 @@ async function removeSavedCompany(symbol, button, item) {
   }
 }
 
+// Gets the saved tickers from Supabase through our backend and displays their remove buttons.
 async function loadSavedCompanies() {
   savedMessage.textContent = 'Loading saved companies…';
 

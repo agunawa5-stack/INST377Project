@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Research | FinSight</title>
+    <!-- Loads Tabulator before filings.js uses it. defer waits for the HTML to be parsed. -->
     <script
       src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"
       defer
@@ -45,6 +46,7 @@
           and original SEC filings.
         </p>
 
+        <!-- Searches a ticker or lets the user pick a company from the suggestions. -->
         <form id="search-form" class="search-form">
           <label for="ticker">Company name or stock symbol</label>
 
@@ -81,6 +83,7 @@
         aria-live="polite"
       ></p>
 
+      <!-- Shows these company results after a successful search. -->
       <section
         id="results"
         class="hidden"
@@ -122,6 +125,7 @@
             Historical adjusted closing prices.
           </p>
 
+          <!-- Chart.js draws the stock price history here. -->
           <div class="chart-container">
             <canvas
               id="financial-chart"
@@ -149,12 +153,14 @@
             <option value="">All filings</option>
           </select>
 
+          <!-- Tabulator builds the filings table using the selected report type. -->
           <div id="filings-table"></div>
           <p id="filings-message" class="muted"></p>
 
         </section>
       </section>
 
+      <!-- Shows the shared saved-company list with buttons to remove each ticker. -->
       <section class="panel" id="saved-panel">
         <h2>Saved companies</h2>
 

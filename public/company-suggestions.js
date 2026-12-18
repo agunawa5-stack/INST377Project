@@ -1,3 +1,4 @@
+// Shows these five companies when the search input is empty.
 const suggestedCompanies = [
   { name: 'Apple', symbol: 'AAPL' },
   { name: 'Microsoft', symbol: 'MSFT' },
@@ -11,6 +12,7 @@ const suggestionsPanel = document.getElementById('company-suggestions');
 
 let suggestionsTimer;
 
+// Creates the dropdown rows. Clicking a company fills its ticker and runs the search.
 function showCompanySuggestions(companies) {
   suggestionsPanel.replaceChildren();
 
@@ -40,6 +42,7 @@ function showCompanySuggestions(companies) {
   suggestionsPanel.classList.toggle('hidden', companies.length === 0);
 }
 
+// Gets matching companies from StockFit through our backend as the user types.
 async function updateCompanySuggestions() {
   const query = companyInput.value.trim();
 
@@ -59,7 +62,7 @@ async function updateCompanySuggestions() {
 
     const companies = await response.json();
 
-    // ignores results if the input changed or the user left it
+    // Ignores older results if the input changed or if the user leaves the search box.
     if (
       companyInput.value.trim() !== query ||
       document.activeElement !== companyInput
@@ -76,10 +79,10 @@ async function updateCompanySuggestions() {
 
 companyInput.addEventListener('focus', updateCompanySuggestions);
 
+// Waits 100 ms after typing before asking for matches, instead of sending every keystroke.
 companyInput.addEventListener('input', () => {
   clearTimeout(suggestionsTimer);
 
-  // Hide previous matches while the input changes.
   suggestionsPanel.classList.add('hidden');
 
   suggestionsTimer = setTimeout(() => {

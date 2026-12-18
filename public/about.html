@@ -17,6 +17,7 @@
       </nav>
     </header>
     <main class="container">
+      <!-- Explains the project purpose, data sources, and limitations. -->
       <section class="hero">
         <p class="eyebrow">Our purpose</p>
         <h1>About FinSight</h1>
@@ -25,18 +26,18 @@
 
       <section class="panel">
         <h2>Who is it for?</h2>
-        <p>FinSight is for students, people learning about financial markets, and anyone looking for a simple introduction to researching public companies.</p>
+        <p>FinSight is for students, people learning about financial markets, and anyone looking for a simple overview of public companies.</p>
       </section>
 
       <section class="panel">
         <h2>What does it do?</h2>
-        <p>On the <a href="research.html">Research page</a>, you can search company names or tickers, view company profiles and historical stock prices, filter SEC filings by report type, and save or remove companies from a shared list.</p>
+        <p>On the <a href="research.html">Research page</a>, you can search up company names or tickers, view company profiles and historical stock prices, filter SEC filings by report type, and save or remove companies from a shared list.</p>
       </section>
 
       <section class="panel">
         <h2>Where does the data come from?</h2>
         <p><a href="https://api.stockfit.io/docs/">StockFit</a> supplies company profiles, search suggestions, price history, and filing information. Filing links open the original documents on the SEC website.</p>
-        <p>Supabase stores the shared ticker list. Chart.js displays the price chart, and Tabulator provides the sortable filings table and pagination.</p>
+        <p>Supabase stores the shared ticker list, Chart.js displays the price chart, and Tabulator provides the sortable filings table and navigation between pages of results.</p>
       </section>
 
       <section class="panel" id="project-team">
@@ -46,7 +47,7 @@
 
       <section class="panel">
         <h2>Data limitations</h2>
-        <p>The chart displays historical adjusted closing prices, not real-time quotes or revenue and net income. Data coverage and filing history depend on the provider and subscription plan.</p>
+        <p>The chart displays historical adjusted closing prices, not realtime prices or revenue and net income. The available data and filing history depend on our StockFit plan(the free tier) and which companies StockFit covers.</p>
         <p>The filings table currently loads up to 25 records for the selected company and report type. Its page controls browse those loaded records. Some original filings are XML documents rather than formatted web pages.</p>
         <p>FinSight does not provide investment advice. The saved-company list is shared by all visitors and is not tied to personal accounts.</p>
       </section>
@@ -55,6 +56,7 @@
       <h2>Meet the team</h2>
       <p>The team behind FinSight, our INST377 company research project.</p>
 
+      <!-- Shows our team info. Clicking a photo opens that LinkedIn profile. -->
       <div class="team-grid">
         <article class="team-member">
           <a
