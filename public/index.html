@@ -1,171 +1,56 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>FinSight | Company Research</title>
-    <script
-      src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"
-      defer
-    ></script>
-    <script src="filings.js" defer></script>
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator.min.css"
-    >
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | FinSight</title>
     <link rel="stylesheet" href="style.css">
-    <script
-      src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
-      defer
-    ></script>
-    <script src="search.js" defer></script>
-    <script src="saved-companies.js" defer></script>
-    <script src="company-suggestions.js" defer></script>
   </head>
-
   <body>
     <header class="topbar">
-      <a class="brand" href="index.html">FinSight</a>
-
+      <a class="brand" href="index.html"><img class="brand-logo" src="img/finsight-logo.svg" alt="" width="38" height="38"> <span>FinSight</span></a>
       <nav aria-label="Main navigation">
-        <a class="active" href="index.html">Home</a>
+        <a class="active" aria-current="page" href="index.html">Home</a>
+        <a href="research.html">Research</a>
         <a href="about.html">About</a>
         <a href="help.html">Help</a>
       </nav>
     </header>
-
     <main class="container">
       <section class="hero">
-        <p class="eyebrow">INST377 - Financial Research</p>
-
+        <p class="eyebrow">INST377 · Financial research</p>
         <h1>Company research, made simple.</h1>
-
-        <p>
-          Explore public company information, Stock price history,
-          and reported insider stock transactions.
-        </p>
-
-        <form id="search-form" class="search-form">
-          <label for="ticker">Company name or stock symbol</label>
-
-          <div class="search-row">
-            <div class="company-search">
-              <input
-                id="ticker"
-                name="ticker"
-                placeholder="Search companies or enter a ticker"
-                required
-                autocomplete="off"
-              >
-
-              <div
-                id="company-suggestions"
-                class="company-suggestions hidden"
-                aria-label="Suggested companies"
-              ></div>
-            </div>
-
-            <button type="submit">Search</button>
-          </div>
-        </form>
-
-        <p class="small">
-          Search using a stock symbol (EXP: AAPL for Apple).
-        </p>
+        <p>Explore public company profiles, stock price history, and SEC filings in one place.</p>
+        <div class="home-actions">
+          <a class="primary-link" href="research.html">Start researching</a>
+          <a class="secondary-link" href="help.html">How to use FinSight</a>
+        </div>
       </section>
 
-      <p
-        id="status"
-        class="status"
-        role="status"
-        aria-live="polite"
-      ></p>
-
-      <section
-        id="results"
-        class="hidden"
-        aria-label="Company research results"
-      >
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Company overview</p>
-            <h2 id="company-name">Company</h2>
-            <p id="company-subtitle" class="muted"></p>
-          </div>
-
-          <button id="save-btn" class="outline" type="button">
-            ☆ Save company
-          </button>
-        </div>
-
-        <div class="metrics">
-          <article class="metric">
-            <span>Symbol</span>
-            <strong id="metric-symbol">—</strong>
+      <section class="panel" aria-labelledby="home-features">
+        <h2 id="home-features">What you can explore</h2>
+        <div class="home-features">
+          <article>
+            <h3>Company profiles</h3>
+            <p>Find a company by name or ticker and see its symbol, sector, and industry.</p>
           </article>
-
-          <article class="metric">
-            <span>Sector</span>
-            <strong id="metric-sector">—</strong>
+          <article>
+            <h3>Stock price history</h3>
+            <p>Explore historical adjusted closing prices in an interactive line chart.</p>
           </article>
-
-          <article class="metric">
-            <span>Industry</span>
-            <strong id="metric-industry">—</strong>
+          <article>
+            <h3>SEC filings</h3>
+            <p>Browse annual reports, quarterly reports, and company-event disclosures, with links to the original filings.</p>
           </article>
         </div>
-
-        <section class="panel">
-          <h2>Stock price history</h2>
-
-          <p class="muted">
-            Historical adjusted closing prices.
-          </p>
-
-          <div class="chart-container">
-            <canvas
-              id="financial-chart"
-              aria-label="Historical stock price line chart"
-              role="img"
-            ></canvas>
-          </div>
-
-          <p id="financial-message" class="muted"></p>
-        </section>
-
-        <section class="panel">
-          <h2>Recent SEC filings</h2>
-
-          <p class="muted">
-            Company reports and disclosures filed with the SEC.
-          </p>
-
-          <label for="filing-type">Report type</label>
-
-          <select id="filing-type">
-            <option value="10-K">Annual reports (10-K)</option>
-            <option value="10-Q">Quarterly reports (10-Q)</option>
-            <option value="8-K">Company events (8-K)</option>
-            <option value="">All filings</option>
-          </select>
-
-          <div id="filings-table"></div>
-          <p id="filings-message" class="muted"></p>
-
-        </section>
       </section>
 
-      <section class="panel" id="saved-panel">
-        <h2>Saved companies</h2>
-
-        <p class="muted">
-          Your saved ticker symbols, stored in Supabase.
-        </p>
-
-        <div id="saved-list" class="saved-list"></div>
-        <p id="saved-message" class="muted"></p>
+      <section class="panel">
+        <h2>Keep a shared research list</h2>
+        <p>Save ticker symbols on the Research page and remove them when you no longer need them. This class-project version uses one shared list for all visitors.</p>
+        <p class="muted">FinSight is an educational research tool. Prices may be delayed, and available data depends on StockFit coverage. It does not provide investment advice.</p>
       </section>
     </main>
-
-    <footer>
-      FinSight - Data from StockFit / SEC filings
-    </footer>
+    <footer>FinSight · INST377 project · Data from StockFit and SEC filings</footer>
   </body>
 </html>
